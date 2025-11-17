@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
 
 * {
@@ -7,8 +8,8 @@
 }
 
 body {
-    /* Fonte principal: Construct (local) com fallback Audiowide (web) e fontes do sistema */
-    font-family: 'Construct', 'Audiowide', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fonte principal: Construct (local) com fallback Raleway (web), Audiowide e fontes do sistema */
+    font-family: 'Construct', 'Raleway', 'Audiowide', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #ffffff;
     color: #000000;
     line-height: 1.6;
