@@ -1,0 +1,23 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="#2c3e50"/>
+  
+  <!-- Dollar sign -->
+  <g transform="translate(128, 128)">
+    <!-- Vertical line -->
+    <rect x="-8" y="-80" width="16" height="160" fill="#ffffff" rx="8"/>
+    
+    <!-- Top curve of S -->
+    <path d="M -40,-50 Q -50,-70 -20,-70 L 30,-70 Q 50,-70 50,-50 Q 50,-30 30,-30 L -30,-30" 
+          fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+    
+    <!-- Bottom curve of S -->
+    <path d="M 40,50 Q 50,70 20,70 L -30,70 Q -50,70 -50,50 Q -50,30 -30,30 L 30,30" 
+          fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Accent coins -->
+  <circle cx="50" cy="80" r="20" fill="#27ae60" opacity="0.8"/>
+  <circle cx="206" cy="180" r="18" fill="#27ae60" opacity="0.8"/>
+  <circle cx="40" cy="200" r="16" fill="#f39c12" opacity="0.8"/>
+</svg>

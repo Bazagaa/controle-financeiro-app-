@@ -17,7 +17,7 @@ function createWindow() {
     },
     backgroundColor: '#ffffff',
     show: false,
-    icon: path.join(__dirname, 'assets', 'icon.png')
+    icon: path.join(__dirname, 'assets', 'icon.ico')
   });
 
   mainWindow.loadFile('index.html');

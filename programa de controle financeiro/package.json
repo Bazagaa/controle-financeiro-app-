@@ -5,21 +5,51 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder"
+    "build": "electron-builder",
+    "generate-icons": "node generate-icons.js"
   },
   "build": {
     "appId": "com.controlefinanceiro.app",
     "productName": "Controle Financeiro",
+    "copyright": "Copyright © 2025",
     "win": {
-      "target": ["nsis"],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "assets/icon.ico"
-    }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Controle Financeiro",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "files": [
+      "**/*",
+      "!**/*.md",
+      "!download-fonts.js",
+      "!generate-icons.js"
+    ]
   },
-  "keywords": ["financeiro", "controle", "desktop"],
+  "keywords": [
+    "financeiro",
+    "controle",
+    "desktop"
+  ],
   "author": "Bazaga",
   "license": "MIT",
   "devDependencies": {
     "electron": "^27.0.0",
-    "electron-builder": "^24.6.4"
+    "electron-builder": "^24.6.4",
+    "sharp": "^0.33.5",
+    "to-ico": "^1.1.5"
   }
 }
