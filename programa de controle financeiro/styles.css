@@ -15,6 +15,24 @@ body {
     background-color: #ffffff;
     color: #000000;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tornar textos mais escuros e legíveis */
+body, input, select, button, label, .item-description, .card-header h3 {
+    font-weight: 600;
+    color: #000000;
+}
+
+.form-group label {
+    font-weight: 700;
+    color: #000000;
+}
+
+h2, h3 {
+    font-weight: 700;
+    color: #000000;
 }
 
 .container {
