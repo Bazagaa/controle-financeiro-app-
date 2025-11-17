@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -5,8 +7,8 @@
 }
 
 body {
-    /* Fonte principal: Construct (coloque os arquivos em assets/fonts/) */
-    font-family: 'Construct', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fonte principal: Construct (local) com fallback Audiowide (web) e fontes do sistema */
+    font-family: 'Construct', 'Audiowide', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #ffffff;
     color: #000000;
     line-height: 1.6;
