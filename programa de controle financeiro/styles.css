@@ -407,6 +407,14 @@ button {
     color: #333;
 }
 
+/* Label específico para parcelas já pagas */
+.installments-paid-label {
+    margin-top: 8px;
+    display: block;
+    font-weight: 600;
+    color: #333;
+}
+
 .form-group input[type="text"],
 .form-group input[type="number"],
 .form-group select {
