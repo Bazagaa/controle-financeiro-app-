@@ -356,9 +356,9 @@ function openAddModal(category) {
     
     // Mostrar/ocultar campos baseado na categoria
     document.getElementById('type-group').style.display = category === 'invoice' ? 'none' : 'block';
-    document.getElementById('limit-group').style.display = category === 'invoice' ? 'block' : 'none';
+    document.getElementById('limit-group').classList.toggle('hidden', category !== 'invoice');
     document.getElementById('installments-group').style.display = category === 'extra' ? 'block' : 'none';
-    document.getElementById('installments-details').style.display = 'none';
+    document.getElementById('installments-details').classList.add('hidden');
     
     document.getElementById('item-modal').style.display = 'block';
 }
@@ -368,8 +368,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkbox = document.getElementById('has-installments');
     if (checkbox) {
         checkbox.addEventListener('change', (e) => {
-            document.getElementById('installments-details').style.display = 
-                e.target.checked ? 'block' : 'none';
+            const detailsDiv = document.getElementById('installments-details');
+            if (e.target.checked) {
+                detailsDiv.classList.remove('hidden');
+            } else {
+                detailsDiv.classList.add('hidden');
+            }
         });
     }
 });
@@ -472,7 +476,7 @@ function editItem(category, id) {
     if (category === 'extra' && item.installments) {
         document.getElementById('has-installments').checked = true;
         document.getElementById('installments-count').value = item.totalInstallments;
-        document.getElementById('installments-details').style.display = 'block';
+        document.getElementById('installments-details').classList.remove('hidden');
         // Mostrar quantas parcelas já foram pagas (currentInstallment - 1)
         const paid = (item.currentInstallment && item.currentInstallment > 0) ? (item.currentInstallment - 1) : 0;
         const paidInput = document.getElementById('installments-paid');
@@ -480,7 +484,7 @@ function editItem(category, id) {
     }
     
     document.getElementById('type-group').style.display = category === 'invoice' ? 'none' : 'block';
-    document.getElementById('limit-group').style.display = category === 'invoice' ? 'block' : 'none';
+    document.getElementById('limit-group').classList.toggle('hidden', category !== 'invoice');
     document.getElementById('installments-group').style.display = category === 'extra' ? 'block' : 'none';
     
     document.getElementById('item-modal').style.display = 'block';

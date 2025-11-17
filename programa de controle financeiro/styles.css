@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+.hidden {
+    display: none;
+}
+
 body {
     /* Fonte principal: Poiret One (via Google Fonts) - Minimalista */
     font-family: 'Poiret One', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
