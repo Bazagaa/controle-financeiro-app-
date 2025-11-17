@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header com Salário e Receita -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="salary-section">
+                    <h2>SALÁRIO</h2>
+                    <div class="value-display" id="salary-display">R$ 0,00</div>
+                    <button class="edit-btn" onclick="editSalary()">Editar</button>
+                </div>
+                <div class="revenue-section">
+                    <h2>RECEITA</h2>
+                    <div class="value-display large" id="revenue-display">R$ 0,00</div>
+                </div>
+                <div class="date-section">
+                    <div id="current-date"></div>
+                    <button class="history-btn" onclick="showHistory()">Histórico</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Cards Section -->
+        <main class="cards-container">
+            <!-- Card 1: Contas Fixas -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Contas Fixas</h3>
+                    <button class="add-btn" onclick="openAddModal('fixed')">+ Adicionar</button>
+                </div>
+                <div class="card-content" id="fixed-bills-content">
+                    <!-- Items serão adicionados dinamicamente -->
+                </div>
+                <div class="card-total">
+                    Total: <span id="fixed-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- Card 2: Faturas -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Faturas</h3>
+                    <button class="add-btn" onclick="openAddModal('invoice')">+ Adicionar</button>
+                </div>
+                <div class="card-content" id="invoices-content">
+                    <!-- Items serão adicionados dinamicamente -->
+                </div>
+                <div class="card-total">
+                    Total: <span id="invoice-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Contas Extras -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Contas Extras</h3>
+                    <button class="add-btn" onclick="openAddModal('extra')">+ Adicionar</button>
+                </div>
+                <div class="card-content" id="extra-bills-content">
+                    <!-- Items serão adicionados dinamicamente -->
+                </div>
+                <div class="card-total">
+                    Total: <span id="extra-total">R$ 0,00</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Editar Salário -->
+    <div id="salary-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('salary-modal')">&times;</span>
+            <h2>Editar Salário</h2>
+            <div class="form-group">
+                <label>Valor do Salário:</label>
+                <input type="number" id="salary-input" step="0.01" placeholder="0.00">
+            </div>
+            <button class="save-btn" onclick="saveSalary()">Salvar</button>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar/Editar Itens -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('item-modal')">&times;</span>
+            <h2 id="modal-title">Adicionar Item</h2>
+            <div class="form-group">
+                <label>Descrição:</label>
+                <input type="text" id="item-description" placeholder="Nome do item">
+            </div>
+            <div class="form-group">
+                <label>Valor:</label>
+                <input type="number" id="item-value" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group" id="type-group">
+                <label>Tipo:</label>
+                <select id="item-type">
+                    <option value="expense">Pagar (Despesa)</option>
+                    <option value="income">Receber (Receita)</option>
+                </select>
+            </div>
+            <div class="form-group" id="limit-group" style="display:none;">
+                <label>Limite do Cartão:</label>
+                <input type="number" id="card-limit" step="0.01" placeholder="0.00">
+            </div>
+            <div class="form-group" id="installments-group">
+                <label>
+                    <input type="checkbox" id="has-installments"> Parcelado
+                </label>
+                <div id="installments-details" style="display:none;">
+                    <div class="form-row">
+                        <input type="number" id="installments-count" placeholder="Número de parcelas" min="1">
+                    </div>
+                    <div class="form-row">
+                        <label style="margin-top:8px; display:block; font-weight:600;">Quantas parcelas já foram pagas?</label>
+                        <input type="number" id="installments-paid" placeholder="Parcelas já pagas" min="0">
+                    </div>
+                </div>
+            </div>
+            <button class="save-btn" onclick="saveItem()">Salvar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Histórico -->
+    <div id="history-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('history-modal')">&times;</span>
+            <h2>Histórico Financeiro</h2>
+            <div id="history-content">
+                <!-- Histórico será carregado dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Gerenciar Parcelas de Fatura -->
+    <div id="invoice-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('invoice-details-modal')">&times;</span>
+            <h2 id="invoice-details-title">Gerenciar Fatura</h2>
+            <div id="invoice-details-content">
+                <!-- Conteúdo será adicionado dinamicamente -->
+            </div>
+            <button class="add-btn" onclick="addInvoiceItem()">+ Adicionar Compra/Parcela</button>
+            <div id="invoice-items-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
