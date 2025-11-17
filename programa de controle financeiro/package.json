@@ -1,0 +1,25 @@
+{
+  "name": "controle-financeiro",
+  "version": "1.0.0",
+  "description": "Programa de Controle Financeiro Pessoal",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.controlefinanceiro.app",
+    "productName": "Controle Financeiro",
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.ico"
+    }
+  },
+  "keywords": ["financeiro", "controle", "desktop"],
+  "author": "Bazaga",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  }
+}
